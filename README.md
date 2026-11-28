@@ -46,7 +46,7 @@ Your saves are in `/starlight/config/love/Balatro`, next to the copy.
 | `patches/luajit/` | LuaJIT knows PeOS as a POSIX-like system; its random seed from `getentropy` |
 | `patches/love/` | LÖVE knows PeOS: its name, where saves go, modules left out load as nothing, `--first` (below) |
 | `balatro/` | balatro.app: its `app.ini`, the setup screen (a small LÖVE game), its texts and icon |
-| `tests/` | `lovecheck`, a LÖVE game that checks every part Balatro uses; `luajit_check.lua`; `mkogg.c`, a test sound |
+| `tests/` | `lovecheck`, a LÖVE game that checks every part Balatro uses; `lovepads`, one that logs `love.joystick`'s events and vibrates (`make test-love-pad`, with a pretend controller); `luajit_check.lua`; `mkogg.c`, a test sound |
 
 What PeOS gives the port, and how:
 - **SDL2**: the real SDL 2.30.9, with PeOS's video and audio drivers (in

@@ -1,0 +1,17 @@
+# make test-balatro-pad: balatro.app from the dock (the first tile), the
+# copy from the stick, then the game's main menu; then three times Scroll
+# Lock (padscript.cfg: SDL2's driver asks the pretend controller for
+# 0xFACE, which plays its script: A, the left stick, B with the left
+# trigger, at rest, gone, back). The frames in the log (frames-pad.cfg,
+# every 3 s) show the menu before and after.
+wait 5
+move 74 89
+click
+waitlog 240 balatro-setup: copied
+wait 60
+key scroll_lock
+wait 12
+key scroll_lock
+wait 12
+key scroll_lock
+wait 12
