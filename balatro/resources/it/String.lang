@@ -6,3 +6,5 @@ setup.copying=Copio il gioco da
 setup.done=Fatto. Avvio Balatro...
 setup.copy_failed=La copia non è riuscita:
 setup.cannot_write=Non posso scrivere in
+store.summary=Balatro, con la tua copia del gioco.
+store.description=Serve una copia di Balatro comprata da te: qui c'è solo il programma che la fa girare, LÖVE 11.5, non il gioco. Metti Balatro.exe (da Steam su Windows) o Balatro.love (da Steam su Mac) su una chiavetta USB e collegala: al primo avvio lo copia, poi la chiavetta non serve più.\nIl codice di quest'app è su github.com/teddi201252/peos-love. Non affiliato a LocalThunk né a Playstack.

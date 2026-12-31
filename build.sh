@@ -184,6 +184,19 @@ app() {   # balatro.app: LÖVE, the setup that copies the user's game, the texts
     cp "$HERE/balatro/app.ini" "$app/app.ini"
     cp "$HERE"/balatro/setup/*.lua "$app/setup/"
     cp -R "$HERE/balatro/resources" "$app/resources"
+    # the licences of what is in app.bin, with it
+    mkdir -p "$app/licenses"
+    cp "$W/love-11.5/license.txt" "$app/licenses/love.txt"
+    cp "$W/luajit/COPYRIGHT" "$app/licenses/luajit.txt"
+    cp "$W/libogg-1.3.5/COPYING" "$app/licenses/libogg.txt"
+    cp "$W/libvorbis-1.3.7/COPYING" "$app/licenses/libvorbis.txt"
+    cp "$HERE/LICENSE" "$app/licenses/peos-love.txt"
+    local f   # the libraries of PeOS it is linked with
+    for f in "$SYSROOT/usr/share/licenses/SDL2/LICENSE.txt:sdl2" \
+        "$ROOT/build/freetype/freetype-"*"/docs/FTL.TXT:freetype" "$ROOT/build/mesa/mesa-"*"/docs/license.rst:mesa"; do
+        # shellcheck disable=SC2086
+        ( cp ${f%:*} "$app/licenses/${f##*:}.txt" ) || { echo "love: no licence ${f%:*}"; exit 1; }   # its version in the path: a glob
+    done
     find "$app" -name .DS_Store -delete
     echo "love: $app ($(du -sh "$app" | cut -f1 | tr -d ' '))"
 }
