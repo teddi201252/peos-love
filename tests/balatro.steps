@@ -1,10 +1,16 @@
-# make test-balatro: balatro.app from the dock (the first tile), the copy
+# make test-balatro: balatro.app from the launcher, the copy
 # from the stick, then the game. The window's body starts at 189,111 of
 # the screen (1280x800).
-wait 5
-move 74 89
-click
-wait 90
+waitlog 120 starlight: minimal skeleton running
+waitlog 60 on /media1: mounted
+wait 3
+key caps_lock-spc
+wait 2
+text balatro
+wait 1
+key ret
+waitlog 120 balatro-setup: copied
+wait 60
 # the menu: PLAY (Balatro wants the press and the release in different
 # frames: a QEMU click sends both at once)
 move 489 663
@@ -39,37 +45,36 @@ wait 20
 move 513 555
 wait 1
 down
-wait 1.5
+wait 0.1
 up
 wait 1
 move 579 555
 wait 1
 down
-wait 1.5
+wait 0.1
 up
 wait 1
 move 645 555
 wait 1
 down
-wait 1.5
+wait 0.1
 up
 wait 1
 move 714 555
 wait 1
 down
-wait 1.5
+wait 0.1
 up
 wait 1
 move 774 555
 wait 1
 down
-wait 1.5
+wait 0.1
 up
 wait 1
 move 645 672
 wait 1
 down
-wait 1.5
+wait 0.1
 up
 wait 30
-shot after
